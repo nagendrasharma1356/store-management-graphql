@@ -1,0 +1,122 @@
+enum OrderStatus {
+    PENDING
+    COMPLETED
+    CANCELLED
+}
+
+type Category {
+    id: ID!
+    name: String!
+    description: String
+    products: [Product!]!
+}
+
+type Product {
+    id: ID!
+    name: String!
+    sku: String!
+    description: String
+    price: Float!
+    stockQuantity: Int!
+    category: Category
+    createdAt: String
+}
+
+type Customer {
+    id: ID!
+    name: String!
+    email: String!
+    phone: String
+    address: String
+}
+
+type OrderItem {
+    id: ID!
+    product: Product!
+    quantity: Int!
+    unitPrice: Float!
+    lineTotal: Float!
+}
+
+type Order {
+    id: ID!
+    customer: Customer!
+    status: OrderStatus!
+    items: [OrderItem!]!
+    total: Float!
+    createdAt: String
+}
+
+type StoreStats {
+    totalProducts: Int!
+    totalCustomers: Int!
+    totalOrders: Int!
+    lowStockProducts: Int!
+    totalRevenue: Float!
+}
+
+input CategoryInput {
+    name: String!
+    description: String
+}
+
+input ProductInput {
+    name: String!
+    sku: String!
+    description: String
+    price: Float!
+    stockQuantity: Int!
+    categoryId: ID
+}
+
+input CustomerInput {
+    name: String!
+    email: String!
+    phone: String
+    address: String
+}
+
+input OrderItemInput {
+    productId: ID!
+    quantity: Int!
+}
+
+input PlaceOrderInput {
+    customerId: ID!
+    items: [OrderItemInput!]!
+}
+
+type Query {
+    categories: [Category!]!
+    category(id: ID!): Category
+
+    products(categoryId: ID, search: String): [Product!]!
+    product(id: ID!): Product
+    lowStockProducts(threshold: Int = 5): [Product!]!
+
+    customers: [Customer!]!
+    customer(id: ID!): Customer
+
+    orders(status: OrderStatus): [Order!]!
+    order(id: ID!): Order
+
+    storeStats: StoreStats!
+}
+
+type Mutation {
+    createCategory(input: CategoryInput!): Category!
+    updateCategory(id: ID!, input: CategoryInput!): Category!
+    deleteCategory(id: ID!): Boolean!
+
+    createProduct(input: ProductInput!): Product!
+    updateProduct(id: ID!, input: ProductInput!): Product!
+    adjustStock(productId: ID!, delta: Int!): Product!
+    deleteProduct(id: ID!): Boolean!
+
+    createCustomer(input: CustomerInput!): Customer!
+    updateCustomer(id: ID!, input: CustomerInput!): Customer!
+    deleteCustomer(id: ID!): Boolean!
+
+    placeOrder(input: PlaceOrderInput!): Order!
+    updateOrderStatus(id: ID!, status: OrderStatus!): Order!
+}

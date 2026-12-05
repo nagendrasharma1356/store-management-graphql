@@ -1,0 +1,15 @@
+# Optional: run MySQL quickly with Docker (matches the defaults in application.properties)
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: store-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: store_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - store_mysql_data:/var/lib/mysql
+
+volumes:
+  store_mysql_data:
